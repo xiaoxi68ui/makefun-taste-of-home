@@ -13,8 +13,11 @@ const line =
   'scallion-flecked dough like a snail and rests it 20 minutes, so it ' +
   'fries crisp-edged and steamy - skip the nap, get coasters.';
 
-if (line.length < 1 || line.length > 200 || line.includes('\n')) {
-  throw new Error(`entry line must be 1-200 chars on one line, got ${line.length}`);
+// Gate guard, checked before writing: 1-200 characters, one line,
+// not only white space — exactly what the sealed scorer accepts.
+const chars = [...line].length;
+if (chars < 1 || chars > 200 || line.includes('\n') || line.trim() === '') {
+  throw new Error(`entry line must be 1-200 chars on one line, got ${chars}`);
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
